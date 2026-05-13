@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiance Skin Studio | Dr. Sunita Arora | Vasant Kunj, Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --cream: #faf7f2;
+    --dark: #1a1410;
+    --mid: #4a3f35;
+    --rose: #d4a5a0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,247,242,0.95); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 60px;
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--dark); letter-spacing: 0.05em; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: white; padding: 10px 24px; border: none; font-family: 'Jost'; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .nav-cta:hover { background: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, #1a1410 0%, #2d2218 40%, #3d2d20 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-orb {
+    position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; padding: 0 60px; max-width: 700px; animation: fadeUp 1s ease; }
+  .hero-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 300; color: white; line-height: 1.1; margin-bottom: 24px; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p { font-size: 1rem; color: rgba(255,255,255,0.6); line-height: 1.8; max-width: 480px; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: white; padding: 16px 36px; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.3s; }
+  .btn-primary:hover { background: white; color: var(--dark); }
+  .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: white; padding: 16px 36px; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.3s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 48px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); display: block; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+  /* SECTIONS COMMON */
+  section { padding: 100px 60px; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; color: var(--dark); line-height: 1.2; margin-bottom: 20px; }
+  .section-sub { color: var(--mid); font-size: 0.95rem; line-height: 1.8; max-width: 500px; }
+
+  /* ABOUT */
+  .about { background: white; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-visual { position: relative; }
+  .doctor-card {
+    background: var(--dark); padding: 48px; color: white;
+    position: relative;
+  }
+  .doctor-card::after { content: ''; position: absolute; bottom: -12px; right: -12px; width: 100%; height: 100%; border: 1px solid var(--gold); z-index: -1; }
+  .doctor-name { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--gold); margin-bottom: 8px; }
+  .doctor-qual { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+  .doctor-bio { font-size: 0.9rem; line-height: 1.8; color: rgba(255,255,255,0.7); }
+  .doctor-icon { font-size: 4rem; margin-bottom: 24px; }
+  .about-features { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .feature { display: flex; gap: 16px; align-items: flex-start; }
+  .feature-icon { background: var(--gold-light); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .feature h4 { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .feature p { font-size: 0.8rem; color: var(--mid); line-height: 1.6; }
+
+  /* SERVICES */
+  .services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-top: 60px; }
+  .service-card {
+    background: white; padding: 40px 32px; transition: all 0.3s;
+    border-bottom: 3px solid transparent; cursor: pointer;
+  }
+  .service-card:hover { transform: translateY(-4px); border-bottom-color: var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .service-icon { font-size: 2rem; margin-bottom: 20px; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; }
+  .service-desc { font-size: 0.82rem; color: var(--mid); line-height: 1.7; }
+  .service-price { margin-top: 20px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+
+  /* GALLERY */
+  .gallery { background: var(--dark); color: white; }
+  .gallery .section-title { color: white; }
+  .gallery .section-sub { color: rgba(255,255,255,0.5); }
+  .gallery-carousel { position: relative; overflow: hidden; margin-top: 60px; }
+  .gallery-track { display: flex; gap: 20px; transition: transform 0.5s ease; }
+  .gallery-item {
+    min-width: 300px; height: 380px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--mid), var(--dark));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 4rem; gap: 16px; border: 1px solid rgba(201,169,110,0.2);
+    transition: all 0.3s;
+  }
+  .gallery-item:hover { border-color: var(--gold); }
+  .gallery-item p { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.6); }
+  .gallery-controls { display: flex; gap: 12px; margin-top: 32px; }
+  .gallery-btn { background: none; border: 1px solid rgba(255,255,255,0.2); color: white; width: 48px; height: 48px; cursor: pointer; font-size: 1.2rem; transition: all 0.3s; }
+  .gallery-btn:hover { background: var(--gold); border-color: var(--gold); }
+
+  /* BOOKING */
+  .booking { background: white; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--mid); margin-bottom: 32px; font-weight: 400; }
+  .info-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .info-icon { font-size: 1.3rem; margin-top: 2px; }
+  .info-text strong { display: block; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .info-text span { font-size: 0.9rem; color: var(--mid); }
+  .whatsapp-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: #25D366; color: white; padding: 16px 28px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+    margin-top: 32px; transition: all 0.3s;
+  }
+  .whatsapp-btn:hover { background: #128C7E; }
+  .booking-form { background: var(--cream); padding: 40px; }
+  .booking-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; background: white; border: 1px solid rgba(0,0,0,0.1);
+    font-family: 'Jost'; font-size: 0.9rem; color: var(--dark); outline: none; transition: border 0.3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-btn { width: 100%; background: var(--gold); color: white; padding: 16px; border: none; font-family: 'Jost'; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; margin-top: 8px; }
+  .submit-btn:hover { background: var(--dark); }
+
+  /* MAP */
+  .map-section { padding: 0; }
+  .map-container { height: 400px; background: #e0d8cc; position: relative; display: flex; align-items: center; justify-content: center; }
+  .map-overlay { text-align: center; }
+  .map-overlay p { font-size: 1.5rem; margin-bottom: 12px; }
+  .map-overlay h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; margin-bottom: 8px; }
+  .map-overlay span { color: var(--mid); font-size: 0.9rem; }
+  .map-link { display: inline-block; margin-top: 20px; background: var(--gold); color: white; padding: 12px 28px; text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* REVIEWS */
+  .reviews { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+  .review-card { background: white; padding: 32px; border-top: 3px solid var(--gold); }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: 0.88rem; line-height: 1.8; color: var(--mid); margin-bottom: 20px; font-style: italic; }
+  .reviewer { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: white; padding: 60px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+  .footer-brand .logo { display: block; margin-bottom: 16px; font-size: 1.3rem; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.8; max-width: 300px; }
+  .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col a, .footer-col p { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-bottom: 10px; text-decoration: none; line-height: 1.6; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 30px; right: 30px; background: var(--gold); color: white; padding: 16px 28px; z-index: 999; font-size: 0.85rem; display: none; animation: fadeUp 0.3s ease; }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero-content { padding: 0 24px; }
+    .about, .booking { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    footer { padding: 48px 24px; }
+    .hero-stats { gap: 24px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Radiance <span>Skin</span> Studio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <p class="hero-tag">✦ Vasant Kunj, New Delhi</p>
+    <h1>Your Skin Deserves <em>Radiance</em></h1>
+    <p>Expert laser & skin treatments by Dr. Sunita Arora, with 5+ years of dedicated dermatological excellence in the heart of South Delhi.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book Consultation</a>
+      <a href="https://wa.me/919650112233?text=Hi%2C%20I%20would%20like%20to%20book%20a%20consultation%20at%20Radiance%20Skin%20Studio" class="btn-outline" target="_blank">💬 WhatsApp Us</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">4.7★</span><span class="stat-label">Patient Rating</span></div>
+      <div><span class="stat-num">310+</span><span class="stat-label">Happy Reviews</span></div>
+      <div><span class="stat-num">5 Yrs</span><span class="stat-label">Experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <span class="section-tag">✦ About Us</span>
+    <h2 class="section-title">Where Science Meets Skincare Artistry</h2>
+    <p class="section-sub">Radiance Skin Studio is a premium skin and laser clinic in Vasant Kunj, offering advanced dermatological treatments in a luxurious, results-driven environment.</p>
+    <div class="about-features">
+      <div class="feature">
+        <div class="feature-icon">🔬</div>
+        <div>
+          <h4>Advanced Laser Technology</h4>
+          <p>State-of-the-art equipment for precise, effective treatments with minimal downtime.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">💊</div>
+        <div>
+          <h4>Evidence-Based Protocols</h4>
+          <p>Every treatment is based on the latest dermatological research and best practices.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌿</div>
+        <div>
+          <h4>Holistic Approach</h4>
+          <p>We treat your skin from the inside out, combining medical and aesthetic care.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="doctor-card">
+      <div class="doctor-icon">👩‍⚕️</div>
+      <div class="doctor-name">Dr. Sunita Arora</div>
+      <div class="doctor-qual">MBBS, DVD (Dermatology) · Skin & Laser Specialist</div>
+      <p class="doctor-bio">With 5 years of focused expertise in skin and laser treatments, Dr. Arora brings precision and care to every consultation. Trained in advanced dermatological procedures, she specializes in laser hair removal, chemical peels, anti-aging, and PRP therapy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div style="text-align:center; max-width: 600px; margin: 0 auto 0;">
+    <span class="section-tag">✦ Our Services</span>
+    <h2 class="section-title">Treatments Tailored to You</h2>
+    <p class="section-sub" style="max-width:100%">From corrective to cosmetic, we offer a comprehensive range of skin solutions.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Laser Hair Removal</div>
+      <p class="service-desc">Permanent reduction of unwanted hair using advanced diode laser technology. Safe for all skin types.</p>
+      <p class="service-price">From ₹800 / Session</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Chemical Peel</div>
+      <p class="service-desc">Resurface and rejuvenate your skin with medical-grade chemical peels targeting acne, pigmentation & dullness.</p>
+      <p class="service-price">From ₹800 / Session</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🕐</div>
+      <div class="service-name">Anti-Aging Treatments</div>
+      <p class="service-desc">Turn back the clock with cutting-edge anti-aging protocols including RF therapy and growth factor serums.</p>
+      <p class="service-price">From ₹800 / Session</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💉</div>
+      <div class="service-name">PRP Therapy</div>
+      <p class="service-desc">Platelet-Rich Plasma therapy for natural skin rejuvenation and hair restoration using your own growth factors.</p>
+      <p class="service-price">From ₹800 / Session</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <span class="section-tag">✦ Gallery</span>
+  <h2 class="section-title">Clinic & Results</h2>
+  <p class="section-sub">A glimpse into our state-of-the-art facility and treatment outcomes.</p>
+  <div class="gallery-carousel">
+    <div class="gallery-track" id="galleryTrack">
+      <div class="gallery-item">🏥<p>Modern Reception</p></div>
+      <div class="gallery-item">💡<p>Laser Suite</p></div>
+      <div class="gallery-item">🛋️<p>Treatment Room</p></div>
+      <div class="gallery-item">✨<p>Before & After</p></div>
+      <div class="gallery-item">🔬<p>Consultation Room</p></div>
+      <div class="gallery-item">🌿<p>Relaxation Zone</p></div>
+    </div>
+  </div>
+  <div class="gallery-controls">
+    <button class="gallery-btn" onclick="scrollGallery(-1)">←</button>
+    <button class="gallery-btn" onclick="scrollGallery(1)">→</button>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-info">
+    <span class="section-tag">✦ Appointments</span>
+    <h2 class="section-title">Book Your Consultation</h2>
+    <h3>₹800 Consultation Fee</h3>
+    <div class="info-item">
+      <span class="info-icon">📍</span>
+      <div class="info-text">
+        <strong>Address</strong>
+        <span>M-23, DDA Market, Vasant Kunj, New Delhi – 110070</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📞</span>
+      <div class="info-text">
+        <strong>Phone</strong>
+        <span><a href="tel:+919650112233" style="color:var(--mid); text-decoration:none;">+91 96501 12233</a></span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🕐</span>
+      <div class="info-text">
+        <strong>Timing</strong>
+        <span>10:30 AM – 7:00 PM</span>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📅</span>
+      <div class="info-text">
+        <strong>Working Days</strong>
+        <span>Monday – Friday</span>
+      </div>
+    </div>
+    <a href="https://wa.me/919650112233?text=Hi%20Dr.%20Sunita%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20Radiance%20Skin%20Studio%2C%20Vasant%20Kunj." target="_blank" class="whatsapp-btn">
+      <span>💬</span> Book via WhatsApp
+    </a>
+  </div>
+  <div class="booking-form">
+    <h3>Request an Appointment</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Priya" id="fname">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Sharma" id="lname">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+91 98765 43210" id="phone">
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="your@email.com" id="email">
+    </div>
+    <div class="form-group">
+      <label>Service Interested In</label>
+      <select id="service">
+        <option value="">Select a service</option>
+        <option>Laser Hair Removal</option>
+        <option>Chemical Peel</option>
+        <option>Anti-Aging Treatment</option>
+        <option>PRP Therapy</option>
+        <option>General Consultation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Preferred Date</label>
+      <input type="date" id="date">
+    </div>
+    <div class="form-group">
+      <label>Additional Notes</label>
+      <textarea rows="3" placeholder="Any specific concerns or questions..." id="notes"></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitForm()">Confirm Appointment Request</button>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section" id="contact">
+  <div class="map-container">
+    <div class="map-overlay">
+      <p>📍</p>
+      <h3>Radiance Skin Studio</h3>
+      <span>M-23, DDA Market, Vasant Kunj, New Delhi – 110070</span><br>
+      <a href="https://maps.google.com/?q=Vasant+Kunj+DDA+Market+New+Delhi" target="_blank" class="map-link">Open in Google Maps</a>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div style="text-align:center; max-width: 600px; margin: 0 auto 0;">
+    <span class="section-tag">✦ Reviews</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Dr. Sunita is exceptional. My skin has transformed completely after the laser hair removal sessions. Professional, caring and thorough."</p>
+      <p class="reviewer">— Ananya M., Vasant Kunj</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The chemical peel treatment worked wonders on my pigmentation. The clinic is immaculate and the staff is incredibly welcoming."</p>
+      <p class="reviewer">— Rohit K., South Delhi</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"PRP therapy for hair loss has shown real results after just 3 sessions. Dr. Arora explains everything clearly before treatment."</p>
+      <p class="reviewer">— Simran T., Dwarka</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Radiance <span>Skin</span> Studio</span>
+      <p>Premium skin & laser treatments in Vasant Kunj, New Delhi. Trusted by 310+ patients for expert dermatological care.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book Appointment</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 M-23, DDA Market, Vasant Kunj, New Delhi – 110070</p>
+      <p>📞 +91 96501 12233</p>
+      <p>🕐 Mon–Fri: 10:30 AM – 7:00 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Radiance Skin Studio. All rights reserved.</p>
+    <p>Designed with ❤️ for Dr. Sunita Arora</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✅ Appointment request sent! We'll confirm within 24 hours.</div>
+
+<script>
+  let galleryPos = 0;
+  const track = document.getElementById('galleryTrack');
+  function scrollGallery(dir) {
+    const items = track.querySelectorAll('.gallery-item');
+    const itemW = items[0].offsetWidth + 20;
+    galleryPos = Math.max(0, Math.min(galleryPos + dir * itemW, itemW * (items.length - 3)));
+    track.style.transform = `translateX(-${galleryPos}px)`;
+  }
+
+  function submitForm() {
+    const name = document.getElementById('fname').value;
+    const phone = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    if (!name || !phone || !service) { alert('Please fill in your name, phone, and service selection.'); return; }
+    const msg = `Hi Dr. Sunita, I'd like to book an appointment at Radiance Skin Studio.%0AName: ${name}%0APhone: ${phone}%0AService: ${service}`;
+    window.open(`https://wa.me/919650112233?text=${msg}`, '_blank');
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 4000);
+  }
+</script>
+</body>
+</html>
